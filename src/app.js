@@ -23,10 +23,11 @@ let ben=null,benIsaret=null;
 const km=(a,b)=>L.latLng(a).distanceTo(b)/1000;
 const yolUrl=y=>`https://www.google.com/maps/dir/?api=1&destination=${y.lat},${y.lon}`;
 
-yerler.forEach(y=>{
+function isaretle(y){
   y.isaret=L.circleMarker([y.lat,y.lon],{radius:9,color:"#fff",weight:2,fillColor:"#0d6e73",fillOpacity:1}).addTo(harita);
   y.isaret.bindPopup(()=>`<b>${y.ad}</b><br>${y.ilce}${ben?`<br>Kuş uçuşu ${km(ben,[y.lat,y.lon]).toFixed(1)} km`:""}<br><a href="${yolUrl(y)}" target="_blank">Yol tarifi al</a>`);
-});
+}
+yerler.forEach(isaretle);
 
 function ciz(){
   const s=[...yerler];
@@ -79,3 +80,40 @@ async function reklam(){
   }catch(e){console.warn("Reklam yüklenemedi",e)}
 }
 reklam();
+
+// Manisa ilindeki adı olan tüm "historic" kayıtları (OpenStreetMap). Haftada bir yenilenir.
+const kacis=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const TUR={archaeological_site:"Arkeolojik alan",ruins:"Kalıntı",castle:"Kale",tomb:"Mezar / türbe",monument:"Anıt",memorial:"Anma yeri",mosque:"Tarihi cami",building:"Tarihi yapı",bridge:"Tarihi köprü",fountain:"Tarihi çeşme"};
+const SORGU='[out:json][timeout:60];area["ISO3166-2"="TR-45"]->.a;nwr["historic"]["name"](area.a);out center tags;';
+
+function ekle(liste){
+  for(const y of liste){
+    if(yerler.some(v=>km([v.lat,v.lon],[y.lat,y.lon])<0.15))continue; // yinelenen kayıt
+    isaretle(y);yerler.push(y);
+  }
+  ciz();
+}
+
+async function tumYerler(){
+  let kayit=null;
+  try{kayit=JSON.parse(localStorage.getItem("yerler"))}catch(e){}
+  if(kayit&&Date.now()-kayit.zaman<7*864e5){ekle(kayit.liste);return}
+  try{
+    const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:new URLSearchParams({data:SORGU})});
+    if(!r.ok)throw new Error(r.status);
+    const liste=(await r.json()).elements.map(e=>({
+      ad:kacis(e.tags["name:tr"]||e.tags.name),
+      ilce:TUR[e.tags.historic]||"Tarihi yer",
+      lat:e.lat??e.center?.lat, lon:e.lon??e.center?.lon
+    })).filter(y=>y.lat&&y.lon);
+    if(!liste.length)throw new Error("boş");
+    ekle(liste);
+    try{localStorage.setItem("yerler",JSON.stringify({zaman:Date.now(),liste}))}catch(e){}
+  }catch(e){
+    console.warn(e);
+    if(kayit)ekle(kayit.liste);
+    else $("durum").textContent="Tüm yerler indirilemedi. İnterneti kontrol edip uygulamayı yeniden aç.";
+  }
+}
+harita.attributionControl.addAttribution("Yer verisi © OpenStreetMap katkıcıları");
+tumYerler();
