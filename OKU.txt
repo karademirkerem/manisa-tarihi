@@ -1,0 +1,15 @@
+APK ALMA (bilgisayara kurulum gerekmez)
+1. github.com'da yeni bir depo açın, bu klasörün içindekileri yükleyin (.github klasörü dahil).
+2. Actions sekmesinde "APK olustur" işi bitince "manisa-tarihi-apk" dosyasını indirin.
+3. Zip'i açıp APK'yı telefona kurun.
+
+Kendi bilgisayarınızda: Node 24, JDK 21, Android Studio ile
+  npm ci && npm run build && npx cap add android && node hazirla.mjs && npx cap sync android && npx cap open android
+
+YAYINDAN ÖNCE
+- AdMob hesabı açın; uygulama kimliğini hazirla.mjs'e, banner kimliğini src/app.js'e yazın, TEST=false yapın.
+- Geliştirirken gerçek reklamlarınıza tıklamayın (hesap kapatılabilir).
+- AdMob'da onay (GDPR) mesajını oluşturun; gizlilik politikası sayfası yayınlayın.
+- Harita döşemeleri Esri'den geliyor. Ticari kullanım için hesap/API anahtarı veya başka sağlayıcı gerekir.
+- Koordinatlar yaklaşıktır, kontrol edin.
+- Play Store için imzalı AAB gerekir (Android Studio > Generate Signed Bundle).

@@ -1,0 +1,4 @@
+{"name":"manisa-tarihi","version":"1.0.0","private":true,
+"scripts":{"build":"esbuild src/app.js --bundle --outfile=www/app.js --loader:.png=file"},
+"dependencies":{"@capacitor/core":"^9","@capacitor/android":"^9","@capacitor/geolocation":"^9","@capacitor-community/admob":"^9","leaflet":"1.9.4"},
+"devDependencies":{"@capacitor/cli":"^9","esbuild":"0.28.2"}}

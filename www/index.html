@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Manisa’nın tarihi yerleri</title>
+<link rel="stylesheet" href="app.css">
+<style>
+:root{color-scheme:light;--bg:#eef2f1;--fg:#16302f;--soft:#54706d;--card:#fff;--line:#cbd9d6;--ac:#0d6e73}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1f20;--fg:#e4efed;--soft:#9ab5b1;--card:#17292a;--line:#2c4546;--ac:#5cc5c4}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif}
+header{padding:10px 14px;border-bottom:4px solid var(--ac)}
+h1{margin:0;font:600 22px Georgia,serif}
+#durum{margin:4px 0 8px;color:var(--soft)}
+button,a.yol{font:inherit;border:1px solid var(--ac);background:none;color:var(--ac);border-radius:6px;padding:6px 12px;cursor:pointer;text-decoration:none}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+#harita{height:52%}
+#liste{flex:1;overflow:auto;margin:0;padding:0;list-style:none}
+li{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card);cursor:pointer}
+li div{flex:1}
+small{display:block;color:var(--soft)}
+b.km{white-space:nowrap;color:var(--ac)}
+@media(min-width:800px){main{flex-direction:row}#harita{height:auto;flex:1}#liste{flex:0 0 380px}}
+body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + var(--reklam,0px))}
+</style>
+</head>
+<body>
+<header>
+  <h1>Manisa’nın tarihi yerleri</h1>
+  <p id="durum">Mesafeleri görmek için konumunu al ya da haritada bulunduğun noktaya dokun.</p>
+  <button id="konum">Konumumu kullan</button>
+</header>
+<main>
+  <div id="harita"></div>
+  <ul id="liste"></ul>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
