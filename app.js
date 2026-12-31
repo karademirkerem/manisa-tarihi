@@ -114,6 +114,7 @@ async function tumYerler(){
     if(kayit)ekle(kayit.liste);
     else $("durum").textContent="Tüm yerler indirilemedi. İnterneti kontrol edip uygulamayı yeniden aç.";
   }
+ $("konum").click();
 }
 harita.attributionControl.addAttribution("Yer verisi © OpenStreetMap katkıcıları");
 tumYerler();
